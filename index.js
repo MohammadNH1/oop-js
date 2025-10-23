@@ -176,3 +176,52 @@ class Calculator{
 const cal1 = new Calculator()
 // console.log(cal1.add(2))
 // console.log(cal1.add(1,2))
+
+
+// getter and setter, static, toString overriding
+class Student{
+    // static accessed by class only
+    static className = 'Student';
+
+    // protected or private
+    #name
+    #email
+    constructor(name,email){
+        this.#name = name;
+        this.#email = email;
+    };
+
+
+    get name (){
+        return this.#name;
+    }
+    set name (value){
+        this.#name = value;
+        console.log('name upadated')
+    }
+
+    get email(){
+        return this.#email;
+    }
+
+    set email (value){
+         this.#email = value;
+         console.log('email updated')
+    }
+
+    // static method accessed by class only
+    static Greeting(){
+        console.log('static method called')
+    }
+
+}
+
+const s1 = new Student('Habib','habib@gmail.com')
+s1.name = 'Lamim'
+console.log(s1.name)
+s1.email = 'lamim@gmail.com'
+console.log(s1.email);
+
+// static method called by class
+Student.Greeting()
+console.log('class name',Student.className)
